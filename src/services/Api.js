@@ -25,7 +25,7 @@ Api.interceptors.request.use((config) => {
   return config;
 });
 
-export const refreshToken = () => Api.post(`/auth/refresh-token`);
+export const refreshToken = () => RefreshApi.post(`/auth/refresh-token`);
 
 export const authSignUp = (body) => Api.post(`/auth/signup`, body);
 export const authLogIn = (body) => Api.post(`/auth/login`, body);
@@ -57,7 +57,7 @@ Api.interceptors.response.use(
       originalRequest.url !== "/refresh-token"
     ) {
       originalRequest._retry = true;
-      const newToken = await RefreshToken.post("/refresh-token");
+      const newToken = await refreshToken();
       accessToken = newToken.data.token;
       originalRequest.headers.Authorization = `Bearer ${accessToken}`;
       return Api(originalRequest);

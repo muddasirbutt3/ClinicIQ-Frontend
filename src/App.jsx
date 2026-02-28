@@ -9,6 +9,12 @@ import NotFound from "./pages/NotFound";
 import Profile from "./pages/Profile";
 import About from "./pages/About";
 import RequestReset from "./pages/RequestReset";
+import PrivacyPolicy from "./pages/PrivacyPolicy";
+import TermsOfService from "./pages/TermsOfService";
+import FAQ from "./pages/FAQ";
+import Contact from "./pages/Contact";
+import Pricing from "./pages/Pricing";
+import Services from "./pages/services";
 
 const router = createBrowserRouter([
   {
@@ -24,14 +30,38 @@ const router = createBrowserRouter([
         element: <About />,
       },
       {
+        path: "contact",
+        element: <Contact />,
+      },
+      {
+        path: "pricing",
+        element: <Pricing />,
+      },
+      {
+        path: "services",
+        element: <Services />,
+      },
+      {
         path: "profile",
         element: <Profile />,
+      },
+      {
+        path: "faq",
+        element: <FAQ />,
       },
     ],
   },
   {
     path: "/login",
     element: <Login />,
+  },
+  {
+    path: "/terms",
+    element: <TermsOfService />,
+  },
+  {
+    path: "/policy",
+    element: <PrivacyPolicy />,
   },
   {
     path: "/signup",
